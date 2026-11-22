@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can railway in-train forces be monitored in service using data from the automatic train operation system? | Sheng Zhang</title>
+<meta name="description" content="Use ATO data as the input to a self-attention causal-convolutional neural network (SA-CNN) trained on longitudinal train simulation data to estimate in-train force histories in service. Simulation-validated; SA-CNN showed slightly higher accuracy than four alternative models.">
+<meta name="citation_title" content="A data-driven approach for railway in-train forces monitoring">
+<meta name="citation_author" content="Sheng Zhang">
+<meta name="citation_journal_title" content="Advanced Engineering Informatics">
+<meta name="citation_publication_date" content="2024">
+<meta name="citation_doi" content="10.1016/j.aei.2023.102258">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can railway in-train forces be monitored in service using ATO data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Feed ATO-measured data into a neural network trained to map those measurements to in-train force histories. In Zhang, Huang, and Yan (2024), that network is a self-attention-based causal convolutional neural network (SA-CNN), trained on longitudinal train simulation data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the SA-CNN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A self-attention-based causal convolutional neural network. It learns temporal dependencies in the ATO measurements — how the in-train force at one moment depends on earlier operating conditions — and estimates the force history from them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the comparative evaluation reported in the paper, the SA-CNN showed slightly higher accuracy than four alternative neural network models. No absolute error figure is stated here, because the paper reports the comparison qualitatively."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was it tested on real trains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The validation is simulation-based: training data and generalisation tests come from longitudinal train dynamics simulations of a freight train, under four different service conditions. Field-measured validation was not reported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I read the full paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is open access at https://doi.org/10.1016/j.aei.2023.102258."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A data-driven approach for railway in-train forces monitoring",
+  "author": [
+    {"@type": "Person", "name": "Sheng Zhang"},
+    {"@type": "Person", "name": "Pu Huang"},
+    {"@type": "Person", "name": "Wenyi Yan"}
+  ],
+  "datePublished": "2024",
+  "isPartOf": {"@type": "Periodical", "name": "Advanced Engineering Informatics"},
+  "identifier": "10.1016/j.aei.2023.102258",
+  "sameAs": "https://doi.org/10.1016/j.aei.2023.102258"
+}
+</script>
+</head>
+<body>
+<p><a href="../index.html">Publications</a></p>
+<h1>How can railway in-train forces be monitored in service using data from the automatic train operation system?</h1>
+<p><strong>Short answer:</strong> Use the data the automatic train operation (ATO) system already records as the input to a neural network trained to estimate in-train forces. In Zhang, Huang, and Yan (2024), a self-attention-based causal convolutional neural network (SA-CNN) is trained on data from longitudinal train dynamics simulations (LTS) of a freight train, and then estimates in-train force histories under service conditions from ATO-measured data. The SA-CNN showed slightly higher accuracy than four alternative neural network models, and its generalisation was confirmed by numerical LTSs under four different service conditions. The validation is simulation-based, not field-measured.</p>
+<h2>Why in-train forces are hard to monitor</h2>
+<p>In-train forces are an essential element in assessing multiple aspects of rolling stock — safety, ride, and component fatigue — but they are difficult to measure in service. Conventional measurement needs instrumented couplers or draft gears, which costs manpower and expertise and only gathers data for specific service conditions one at a time. Most trains, however, already record ATO data continuously: speed, traction and braking commands, and related operating signals. The idea in this paper is to use data that already exist, rather than installing new sensors.</p>
+<h2>How the approach works</h2>
+<p>The method has two parts:</p>
+<ol>
+<li><strong>Generate training data with longitudinal train simulations.</strong> LTSs of a freight train establish the relationship between ATO measurements and in-train forces on specific couplers, producing a large amount of training data covering a range of operating conditions.</li>
+<li><strong>Train a self-attention causal-convolutional network.</strong> The SA-CNN learns the underlying relationship between the ATO inputs and the in-train force histories, including temporal dependencies — how the force at one moment depends on what happened earlier in the run. Once trained, the model estimates in-train force histories from ATO-measured data alone.</li>
+</ol>
+<h2>What was demonstrated</h2>
+<p>For the freight-train cases reported in the paper:</p>
+<ul>
+<li><strong>The SA-CNN showed slightly higher accuracy than four alternative neural network models</strong> in the comparative evaluation.</li>
+<li><strong>Generalisation was confirmed by numerical LTSs under four different service conditions</strong>, meaning the trained model held up when the operating conditions changed.</li>
+<li><strong>It handles arbitrarily combined inputs with significantly reduced computational time compared with LTSs</strong> — the model replaces repeated simulation runs with a fast estimate.</li>
+</ul>
+<p>These results are simulation-validated. The training data and the generalisation tests both come from longitudinal train simulations, not from field-measured in-train forces. That is the scope of the evidence: the paper shows the approach works against simulation, and field validation is still the step that would confirm it in service.</p>
+<h2>When to use it, and when not to</h2>
+<p><strong>Use it when</strong> you need in-train force estimates for a freight train, you have ATO data available, and you can generate LTS training data for the train configuration you want to monitor.</p>
+<p><strong>Do not use it as a black box when</strong> the train configuration or service conditions fall outside those the model was trained and tested on, or when you need field-validated accuracy. In those cases, the model needs retraining or new validation, and instrumented measurement remains the reference.</p>
+<h2>The paper</h2>
+<p>Zhang, S., Huang, P., &amp; Yan, W. (2024). A data-driven approach for railway in-train forces monitoring. <em>Advanced Engineering Informatics</em>, <em>59</em>, 102258. <a href="https://doi.org/10.1016/j.aei.2023.102258">https://doi.org/10.1016/j.aei.2023.102258</a></p>
+<p>Open access (CC BY 4.0). Funded by the Australian Research Council (LP200100110).</p>
+<pre>@article{zhang2024intrain,
+  author  = {Zhang, Sheng and Huang, Pu and Yan, Wenyi},
+  title   = {A data-driven approach for railway in-train forces monitoring},
+  journal = {Advanced Engineering Informatics},
+  volume  = {59},
+  pages   = {102258},
+  year    = {2024},
+  doi     = {10.1016/j.aei.2023.102258}
+}</pre>
+<h2>Frequently asked questions</h2>
+<h3>How can railway in-train forces be monitored in service using ATO data?</h3>
+<p>Feed ATO-measured data into a neural network trained to map those measurements to in-train force histories. In Zhang, Huang, and Yan (2024), that network is a self-attention-based causal convolutional neural network (SA-CNN), trained on longitudinal train simulation data.</p>
+<h3>What is the SA-CNN?</h3>
+<p>A self-attention-based causal convolutional neural network. It learns temporal dependencies in the ATO measurements — how the in-train force at one moment depends on earlier operating conditions — and estimates the force history from them.</p>
+<h3>How accurate is it?</h3>
+<p>In the comparative evaluation reported in the paper, the SA-CNN showed slightly higher accuracy than four alternative neural network models. No absolute error figure is stated here, because the paper reports the comparison qualitatively.</p>
+<h3>Was it tested on real trains?</h3>
+<p>No. The validation is simulation-based: training data and generalisation tests come from longitudinal train dynamics simulations of a freight train, under four different service conditions. Field-measured validation was not reported.</p>
+<h3>Where can I read the full paper?</h3>
+<p>It is open access at <a href="https://doi.org/10.1016/j.aei.2023.102258">https://doi.org/10.1016/j.aei.2023.102258</a>.</p>
+<p><small>Draft only — not yet published to the live site. The validation reported in the paper is simulation-based; no field-measured results are claimed.</small></p>
+</body>
+</html>

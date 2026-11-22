@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does a fatigue crack evolve through the full lifecycle of a hollow-section railway drawbar, including wall breakthrough? | Sheng Zhang</title>
+<meta name="description" content="A unified framework follows a fatigue crack through three stages — surface crack, wall breakthrough, and through-thickness crack — in one calculation. Studied case: 165x165 mm hollow square section, 18 mm wall, Grade E cast steel, Paris law only; breakthrough at 24-27 mm half-length, tracked to 50 mm.">
+<meta name="citation_title" content="A unified framework for full-lifecycle fatigue crack evolution in hollow-section structures">
+<meta name="citation_author" content="Sheng Zhang">
+<meta name="citation_journal_title" content="Engineering Fracture Mechanics">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_doi" content="10.1016/j.engfracmech.2026.112735">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a fatigue crack evolve through the full lifecycle of a hollow-section railway drawbar, including wall breakthrough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In three stages: a surface crack grows through the wall, breaks through, and continues as a through-thickness crack. The framework in Zhang et al. (2026) calculates all three stages in one continuous analysis, including the crack-front reconfiguration at breakthrough."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "At what crack size does wall breakthrough occur?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the studied case — a 165x165 mm hollow square section with an 18 mm wall in Grade E cast steel — breakthrough occurred at a crack half-length of 24-27 mm. Other sections and materials will differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far past breakthrough was the crack tracked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To a half-length of 50 mm in the studied case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the framework include overload retardation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Crack growth is calculated with the Paris law only, so load-interaction effects are not modelled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I read the full paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is open access at https://doi.org/10.1016/j.engfracmech.2026.112735."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A unified framework for full-lifecycle fatigue crack evolution in hollow-section structures",
+  "author": [
+    {"@type": "Person", "name": "Sheng Zhang"},
+    {"@type": "Person", "name": "Enhui Zhang"},
+    {"@type": "Person", "name": "John Cookson"},
+    {"@type": "Person", "name": "Pu Huang"},
+    {"@type": "Person", "name": "Wenyi Yan"}
+  ],
+  "datePublished": "2026",
+  "isPartOf": {"@type": "Periodical", "name": "Engineering Fracture Mechanics"},
+  "identifier": "10.1016/j.engfracmech.2026.112735",
+  "sameAs": "https://doi.org/10.1016/j.engfracmech.2026.112735"
+}
+</script>
+</head>
+<body>
+<p><a href="../index.html">Publications</a></p>
+<h1>How does a fatigue crack evolve through the full lifecycle of a hollow-section railway drawbar, including wall breakthrough?</h1>
+<p><strong>Short answer:</strong> It evolves in three stages — a surface crack, wall breakthrough, and a through-thickness crack — and the crack-front geometry changes at each stage. The unified framework in Zhang et al. (2026) treats all three stages in one calculation instead of treating them as separate problems. For the studied case, a hollow square section 165 × 165 mm with an 18 mm wall in Grade E cast steel, the crack broke through the wall at a half-length of 24–27 mm and was tracked beyond breakthrough to a half-length of 50 mm, using the Paris law only.</p>
+<h2>Why the full lifecycle matters</h2>
+<p>A railway drawbar is a hollow-section coupling component, and its fatigue cracks start as surface cracks on the inside or outside of the wall. Most published analyses stop at, or treat separately, the moment the crack breaks through the wall. That is the point where the crack changes shape: a surface crack becomes a through-thickness crack, the crack front reconfigures, and the stress-intensity factor changes with it. If the stages are analysed separately, the life spent in each stage, and the inspection interval that follows from it, cannot be added up consistently. A damage-tolerance assessment needs the whole evolution, from initiation-sized surface crack to a through-thickness crack large enough to matter.</p>
+<h2>The three stages</h2>
+<p>The framework follows one crack through its full lifecycle:</p>
+<ol>
+<li><strong>Surface crack.</strong> A semi-elliptical surface crack grows in the wall under cyclic service loading. The stress-intensity factor varies along the crack front and through the thickness.</li>
+<li><strong>Wall breakthrough.</strong> The crack reaches the opposite face of the wall. The crack front reconfigures at this transition, and the geometry factor changes. In the studied case, breakthrough occurred at a crack half-length of 24–27 mm.</li>
+<li><strong>Through-thickness crack.</strong> After breakthrough, the crack continues as a through-thickness crack and is tracked to a half-length of 50 mm in the studied case.</li>
+</ol>
+<p>Crack growth in all three stages is calculated with the Paris law only. No overload-retardation or load-interaction model is included, so the results describe constant-amplitude-type growth under the loading assumed in the study.</p>
+<h2>What was demonstrated</h2>
+<p>For the studied case — a hollow square section 165 × 165 mm, wall thickness 18 mm, Grade E cast steel, Paris law only:</p>
+<ul>
+<li><strong>Three stages in one framework:</strong> surface crack, wall breakthrough, and through-thickness crack growth are calculated continuously, with the crack-front reconfiguration at breakthrough included.</li>
+<li><strong>Breakthrough half-length: 24–27 mm</strong> for the studied case.</li>
+<li><strong>Tracked beyond breakthrough to a half-length of 50 mm.</strong></li>
+</ul>
+<p>These figures apply to the studied case only. They are not a claim about other section sizes, wall thicknesses, materials, or load spectra. The framework is a method for calculating full-lifecycle evolution; applying it to a different component needs its own geometry factors, material data, and validation.</p>
+<h2>When to use it, and when not to</h2>
+<p><strong>Use it when</strong> you need a damage-tolerance or remaining-life assessment of a hollow-section component, you need to know how much life is spent before and after wall breakthrough, or you need to set inspection intervals that account for the breakthrough transition.</p>
+<p><strong>Do not use it as a black box when</strong> the section, material, or loading differs from the studied case, the loading involves significant overloads or variable-amplitude spectra with load-interaction effects, or the crack is not the single surface crack the framework describes. In those cases, the geometry factors and the Paris-law-only assumption must be re-examined.</p>
+<h2>The paper</h2>
+<p>Zhang, S., Zhang, E., Cookson, J., Huang, P., &amp; Yan, W. (2026). A unified framework for full-lifecycle fatigue crack evolution in hollow-section structures. <em>Engineering Fracture Mechanics</em>, <em>348</em>, 112735. <a href="https://doi.org/10.1016/j.engfracmech.2026.112735">https://doi.org/10.1016/j.engfracmech.2026.112735</a></p>
+<p>Open access (CC BY 4.0). Funded by the Australian Research Council. First published online 19 October 2026.</p>
+<pre>@article{zhang2026drawbar,
+  author  = {Zhang, Sheng and Zhang, Enhui and Cookson, John and Huang, Pu and Yan, Wenyi},
+  title   = {A unified framework for full-lifecycle fatigue crack evolution in hollow-section structures},
+  journal = {Engineering Fracture Mechanics},
+  volume  = {348},
+  pages   = {112735},
+  year    = {2026},
+  doi     = {10.1016/j.engfracmech.2026.112735}
+}</pre>
+<h2>Frequently asked questions</h2>
+<h3>How does a fatigue crack evolve through the full lifecycle of a hollow-section railway drawbar, including wall breakthrough?</h3>
+<p>In three stages: a surface crack grows through the wall, breaks through, and continues as a through-thickness crack. The framework in Zhang et al. (2026) calculates all three stages in one continuous analysis, including the crack-front reconfiguration at breakthrough.</p>
+<h3>At what crack size does wall breakthrough occur?</h3>
+<p>For the studied case — a 165 × 165 mm hollow square section with an 18 mm wall in Grade E cast steel — breakthrough occurred at a crack half-length of 24–27 mm. Other sections and materials will differ.</p>
+<h3>How far past breakthrough was the crack tracked?</h3>
+<p>To a half-length of 50 mm in the studied case.</p>
+<h3>Does the framework include overload retardation?</h3>
+<p>No. Crack growth is calculated with the Paris law only, so load-interaction effects are not modelled.</p>
+<h3>Where can I read the full paper?</h3>
+<p>It is open access at <a href="https://doi.org/10.1016/j.engfracmech.2026.112735">https://doi.org/10.1016/j.engfracmech.2026.112735</a>.</p>
+<p><small>Draft only — not yet published to the live site. All figures are for the studied case reported in the paper; do not generalise beyond it.</small></p>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can machine learning predict railway in-train forces from ATO measurements? | Sheng Zhang</title>
+<meta name="description" content="Yes — longitudinal train simulations establish the correlation between ATO measurements and in-train forces, and a self-attention-based convolutional neural network (SA-CNN) forecasts in-train force histories. Conference version of the work; no quantitative results are verifiable from the chapter record.">
+<meta name="citation_title" content="A Machine Learning Approach for Predicting Railway In-Train Forces from ATO Measurements">
+<meta name="citation_author" content="Sheng Zhang">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_doi" content="10.1007/978-3-031-66971-2_3">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can machine learning predict railway in-train forces from ATO measurements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the chapter shows how: longitudinal train simulations establish the correlation between ATO measurements and in-train forces, and an SA-CNN trained on that data forecasts in-train force histories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What model does it use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A self-attention-based convolutional neural network (SA-CNN), trained on data from longitudinal train dynamics simulations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No accuracy figure can be verified from the chapter's published abstract, which reports no numbers. The quantitative evaluation is in the journal version of the work (Advanced Engineering Informatics, 2024, 59, 102258, DOI 10.1016/j.aei.2023.102258)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same work as the 2024 AEI paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the conference version of the same line of work. The Springer chapter page itself states that details have been published in the AEI 2024 journal paper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I read it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At https://doi.org/10.1007/978-3-031-66971-2_3 (Springer, Lecture Notes in Mechanical Engineering)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A Machine Learning Approach for Predicting Railway In-Train Forces from ATO Measurements",
+  "author": [
+    {"@type": "Person", "name": "Sheng Zhang"},
+    {"@type": "Person", "name": "Pu Huang"},
+    {"@type": "Person", "name": "Tim Constable"},
+    {"@type": "Person", "name": "Wenyi Yan"}
+  ],
+  "datePublished": "2025",
+  "isPartOf": {"@type": "Book", "name": "Advances in Dynamics of Vehicles on Roads and Tracks III"},
+  "identifier": "10.1007/978-3-031-66971-2_3",
+  "sameAs": "https://doi.org/10.1007/978-3-031-66971-2_3"
+}
+</script>
+</head>
+<body>
+<p><a href="../index.html">Publications</a></p>
+<h1>Can machine learning predict railway in-train forces from ATO measurements?</h1>
+<p><strong>Short answer:</strong> Yes, in principle — and this chapter shows how. Using data collected from automatic train operation (ATO) systems, longitudinal train dynamics simulations (LTSs) establish the correlation between ATO measurements and in-train forces, and a self-attention-based convolutional neural network (SA-CNN) is then trained to forecast in-train force histories. The chapter reports that the trained SA-CNN handles arbitrarily combined inputs while reducing computational time, and presents the approach as a step towards quick and reliable in-situ monitoring. <strong>No quantitative results are stated in this page, because the chapter's published abstract reports no numbers</strong> — no accuracy figure, no error percentage, and no speed-up factor could be verified from the publisher record.</p>
+<h2>Why the question matters</h2>
+<p>Railway in-train forces are vital for evaluating multiple aspects of rolling stock, from safety to component fatigue. Conventional methods need substantial investment in manpower and expertise, and they only gather data for specific service conditions one at a time. ATO systems, by contrast, already record operating data continuously. If a machine-learning model can map those ATO measurements to in-train forces, monitoring becomes possible without instrumenting couplers — but only if the mapping is reliable across the service conditions a train actually experiences.</p>
+<h2>How the approach works</h2>
+<p>As described in the chapter:</p>
+<ol>
+<li><strong>Establish the correlation with simulations.</strong> Longitudinal train dynamics simulations (LTSs) are used to establish the correlation between ATO measurements and in-train forces, producing the paired data a supervised model needs.</li>
+<li><strong>Train a self-attention-based convolutional network.</strong> An SA-CNN is trained on that data to forecast the histories of in-train forces from ATO inputs.</li>
+<li><strong>Use it for in-situ monitoring.</strong> The trained model estimates force histories from ATO data alone, without further simulation runs.</li>
+</ol>
+<h2>What was demonstrated — and what was not</h2>
+<p>The chapter's abstract states that the well-trained SA-CNN model "exhibits superior compatibility with arbitrarily combined inputs while reducing computational time", and that the approach "holds promise for quick and reliable in-situ monitoring of railway in-train forces".</p>
+<p>That is the full extent of what can be verified from the publisher record. The abstract gives <strong>no quantitative results</strong>: no accuracy or error figure, no comparison numbers, and no speed-up factor. This page therefore states none. The detailed evidence, including quantitative evaluation, is in the fuller journal version of the same work: Zhang, Huang, and Yan (2024), "A data-driven approach for railway in-train forces monitoring", <em>Advanced Engineering Informatics</em>, <em>59</em>, 102258 — which the Springer chapter page itself points to. Readers who need numbers should cite and read that journal paper.</p>
+<h2>When to use it, and when not to</h2>
+<p><strong>Use this chapter when</strong> you want the conference presentation of the idea — the problem, the LTS-plus-SA-CNN approach, and its promise for in-situ monitoring — or when you need to cite the IAVSD 2023 presentation itself.</p>
+<p><strong>Do not cite this chapter for quantitative claims.</strong> It contains no verifiable numbers. For accuracy, comparison with other models, and generalisation across service conditions, use the journal version (AEI 2024, DOI <a href="https://doi.org/10.1016/j.aei.2023.102258">10.1016/j.aei.2023.102258</a>), and note that its validation is simulation-based, not field-measured.</p>
+<h2>The chapter</h2>
+<p>Zhang, S., Huang, P., Constable, T., &amp; Yan, W. (2025). A Machine Learning Approach for Predicting Railway In-Train Forces from ATO Measurements. In W. Huang &amp; M. Ahmadian (Eds.), <em>Advances in Dynamics of Vehicles on Roads and Tracks III</em> (pp. 16–22). Lecture Notes in Mechanical Engineering. Springer, Cham. <a href="https://doi.org/10.1007/978-3-031-66971-2_3">https://doi.org/10.1007/978-3-031-66971-2_3</a></p>
+<p>Presented at the IAVSD International Symposium on Dynamics of Vehicles on Roads and Tracks, Ottawa, Canada, 21–25 August 2023. First published online 1 November 2024.</p>
+<pre>@inbook{zhang2025iavsd,
+  author    = {Zhang, Sheng and Huang, Pu and Constable, Tim and Yan, Wenyi},
+  title     = {A Machine Learning Approach for Predicting Railway In-Train Forces from ATO Measurements},
+  booktitle = {Advances in Dynamics of Vehicles on Roads and Tracks III},
+  series    = {Lecture Notes in Mechanical Engineering},
+  editor    = {Huang, Wei and Ahmadian, Mehdi},
+  pages     = {16--22},
+  year      = {2025},
+  publisher = {Springer, Cham},
+  doi       = {10.1007/978-3-031-66971-2_3}
+}</pre>
+<h2>Frequently asked questions</h2>
+<h3>Can machine learning predict railway in-train forces from ATO measurements?</h3>
+<p>Yes — the chapter shows how: longitudinal train simulations establish the correlation between ATO measurements and in-train forces, and an SA-CNN trained on that data forecasts in-train force histories.</p>
+<h3>What model does it use?</h3>
+<p>A self-attention-based convolutional neural network (SA-CNN), trained on data from longitudinal train dynamics simulations.</p>
+<h3>How accurate is it?</h3>
+<p>No accuracy figure can be verified from the chapter's published abstract, which reports no numbers. The quantitative evaluation is in the journal version of the work (AEI 2024, DOI 10.1016/j.aei.2023.102258).</p>
+<h3>Is this the same work as the 2024 AEI paper?</h3>
+<p>It is the conference version of the same line of work. The Springer chapter page itself states that details have been published in the AEI 2024 journal paper.</p>
+<h3>Where can I read it?</h3>
+<p>At <a href="https://doi.org/10.1007/978-3-031-66971-2_3">https://doi.org/10.1007/978-3-031-66971-2_3</a> (Springer, Lecture Notes in Mechanical Engineering).</p>
+<p><small>Draft only — not yet published to the live site. Quantitative claims could not be verified from the publisher record for this chapter; no numbers are stated here. See the AEI 2024 journal version for the quantitative evaluation.</small></p>
+</body>
+</html>

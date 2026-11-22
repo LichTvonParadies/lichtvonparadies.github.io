@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to predict fatigue crack growth efficiently without running full 3D XFEM every time | Sheng Zhang</title>
+<meta name="description" content="Use a hybrid XFEM-calibrated analytical (XCA) framework: calibrate the through-thickness geometric factor with a few stationary 3D XFEM analyses, then integrate the crack-growth law analytically. Reported CT cases: life error under 7%, crack-length error under 2%, about 54x faster than stepwise XFEM.">
+<meta name="citation_title" content="A hybrid XFEM-calibrated analytical framework for efficient fatigue crack growth prediction">
+<meta name="citation_author" content="Sheng Zhang">
+<meta name="citation_journal_title" content="International Journal of Fatigue">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_doi" content="10.1016/j.ijfatigue.2026.109682">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I predict fatigue crack growth efficiently without running full 3D XFEM every time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a hybrid framework: calibrate the through-thickness geometric factor with a few stationary 3D XFEM analyses, then integrate the crack-growth law analytically instead of stepping XFEM through every cycle. In the reported compact-tension cases, this gave life error under 7% and crack-length error under 2%, at about 54 times the speed of stepwise XFEM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the XFEM-calibrated analytical (XCA) framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the reported compact-tension cases, total life error was under 7% and crack-length error under 2%, relative to the reference results in Zhang et al. (2026), International Journal of Fatigue, 210, 109682."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much faster is it than stepwise XFEM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 54 times faster for the reported cases, because the XFEM model is run only at calibration points rather than at every growth increment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for overloads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The reported validation covers constant-amplitude loading and single-overload loading on compact-tension specimens. Other spectra were not demonstrated in the paper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I read the full paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is open access at https://doi.org/10.1016/j.ijfatigue.2026.109682."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A hybrid XFEM-calibrated analytical framework for efficient fatigue crack growth prediction",
+  "author": [
+    {"@type": "Person", "name": "Sheng Zhang"},
+    {"@type": "Person", "name": "Enhui Zhang"},
+    {"@type": "Person", "name": "John Cookson"},
+    {"@type": "Person", "name": "Pu Huang"},
+    {"@type": "Person", "name": "Wenyi Yan"}
+  ],
+  "datePublished": "2026",
+  "isPartOf": {"@type": "Periodical", "name": "International Journal of Fatigue"},
+  "identifier": "10.1016/j.ijfatigue.2026.109682",
+  "sameAs": "https://doi.org/10.1016/j.ijfatigue.2026.109682"
+}
+</script>
+</head>
+<body>
+<p><a href="../index.html">Publications</a></p>
+<h1>How to predict fatigue crack growth efficiently without running full 3D XFEM every time</h1>
+<p><strong>Short answer:</strong> You do not have to step a 3D XFEM simulation through every load cycle. Run a small number of stationary 3D XFEM analyses to calibrate the through-thickness geometric factor, then integrate the crack-growth law analytically. In the cases reported in Zhang et al. (2026), this hybrid XFEM-calibrated analytical (XCA) framework predicted compact-tension (CT) specimen life with under 7% error and crack length with under 2% error, at about 54 times the speed of stepwise XFEM.</p>
+<h2>Why full 3D XFEM is slow</h2>
+<p>Stepwise 3D XFEM resolves the crack front at every growth increment. That captures three-dimensional crack-front evolution and out-of-plane constraint, but the cost grows with every cycle and every remeshing step, which makes it impractical for long-life predictions or for scanning many load cases.</p>
+<p>The usual shortcuts each give something up: handbook stress-intensity-factor (SIF) solutions are fast but only cover simple geometries and idealised crack shapes; two-dimensional models miss the through-thickness variation of the SIF that controls the crack-front shape in a real component; cycle-by-cycle phase-field or full 3D finite-element models are accurate but carry the same cost problem as stepwise XFEM.</p>
+<h2>The XCA approach</h2>
+<p>The framework in Zhang et al. (2026) keeps the 3D physics where it matters and removes it where it does not:</p>
+<ol>
+<li><strong>Calibrate, do not step.</strong> Run stationary 3D XFEM analyses at selected crack sizes to obtain the through-thickness geometric factor. The crack is not grown inside the XFEM model.</li>
+<li><strong>Integrate analytically.</strong> Use the calibrated geometric factor in an analytical crack-growth integration (a Paris-type law) to advance the crack and accumulate life.</li>
+<li><strong>Recalibrate periodically.</strong> Repeat the stationary XFEM calibration at intervals as the crack grows, so the geometric factor tracks the evolving crack-front shape.</li>
+</ol>
+<h2>What was demonstrated</h2>
+<p>For the cases reported in the paper — compact-tension specimens under constant-amplitude and single-overload loading:</p>
+<ul>
+<li><strong>Life prediction error: under 7%</strong> (total life, CT specimens).</li>
+<li><strong>Crack-length error: under 2%.</strong></li>
+<li><strong>Speed: about 54 times faster</strong> than stepwise XFEM.</li>
+</ul>
+<p>These numbers apply to the reported cases only. They are not a claim about all geometries, load spectra, or crack modes. The framework was demonstrated for Mode I crack growth in the reported CT cases; applying it to other geometries or mixed-mode loading needs its own calibration and validation.</p>
+<h2>When to use it, and when not to</h2>
+<p><strong>Use it when</strong> you need fatigue life or crack-length predictions for many load cases or long lives, you have a geometry for which handbook SIF solutions are inadequate, and you can afford a small number of stationary 3D XFEM runs for calibration.</p>
+<p><strong>Do not use it as a black box when</strong> the crack path is unknown or strongly mixed-mode, the loading is a complex variable-amplitude spectrum beyond the validated cases, or the component geometry changes the crack-front behaviour in ways the calibration does not capture. In those cases, the calibration step itself must be re-examined.</p>
+<h2>The paper</h2>
+<p>Zhang, S., Zhang, E., Cookson, J., Huang, P., &amp; Yan, W. (2026). A hybrid XFEM-calibrated analytical framework for efficient fatigue crack growth prediction. <em>International Journal of Fatigue</em>, <em>210</em>, 109682. <a href="https://doi.org/10.1016/j.ijfatigue.2026.109682">https://doi.org/10.1016/j.ijfatigue.2026.109682</a></p>
+<p>Open access (CC BY 4.0). Funded by the Australian Research Council (LP200100110).</p>
+<pre>@article{zhang2026xca,
+  author  = {Zhang, Sheng and Zhang, Enhui and Cookson, John and Huang, Pu and Yan, Wenyi},
+  title   = {A hybrid XFEM-calibrated analytical framework for efficient fatigue crack growth prediction},
+  journal = {International Journal of Fatigue},
+  volume  = {210},
+  pages   = {109682},
+  year    = {2026},
+  doi     = {10.1016/j.ijfatigue.2026.109682}
+}</pre>
+<h2>Frequently asked questions</h2>
+<h3>How do I predict fatigue crack growth efficiently without running full 3D XFEM every time?</h3>
+<p>Use a hybrid framework: calibrate the through-thickness geometric factor with a few stationary 3D XFEM analyses, then integrate the crack-growth law analytically instead of stepping XFEM through every cycle.</p>
+<h3>How accurate is the XFEM-calibrated analytical (XCA) framework?</h3>
+<p>For the reported compact-tension cases, total life error was under 7% and crack-length error under 2%, relative to the reference results in the paper.</p>
+<h3>How much faster is it than stepwise XFEM?</h3>
+<p>About 54 times faster for the reported cases, because the XFEM model is run only at calibration points rather than at every growth increment.</p>
+<h3>Does it work for overloads?</h3>
+<p>The reported validation covers constant-amplitude loading and single-overload loading on CT specimens. Other spectra were not demonstrated in the paper.</p>
+<h3>Where can I read the full paper?</h3>
+<p>It is open access at <a href="https://doi.org/10.1016/j.ijfatigue.2026.109682">https://doi.org/10.1016/j.ijfatigue.2026.109682</a>.</p>
+<p><small>Draft only — not yet published to the live site. All performance figures are for the cases reported in the paper; do not generalise beyond them.</small></p>
+</body>
+</html>
