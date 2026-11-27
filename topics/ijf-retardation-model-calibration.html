@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a retardation parameter calibrated at one overload ratio be used at another? | Sheng Zhang</title>
+<meta name="description" content="No — not as a fixed constant. In Zhang and Yan (2027), the Wheeler retardation exponent spans 0.83–2.53 and the Generalized Willenborg shut-off ratio 2.00–2.60 across calibration objectives and overload ratios; a severity-related transfer cuts the target-excluded error from about 19.0% to 11.6% (Wheeler) and 24.3% to 9% (Generalized Willenborg).">
+<meta name="citation_title" content="Calibration objective dependence and overload-ratio transferability of retardation model parameters">
+<meta name="citation_author" content="Sheng Zhang">
+<meta name="citation_author" content="Wenyi Yan">
+<meta name="citation_journal_title" content="International Journal of Fatigue">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_doi" content="10.1016/j.ijfatigue.2026.110104">
+<link rel="canonical" href="https://lichtvonparadies.github.io/topics/ijf-retardation-model-calibration.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a retardation parameter calibrated at one overload ratio be used at another?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a fixed constant. Direct fixed-parameter transfer produces substantial OLR-dependent errors in the reported cases. An overload-severity-related transfer based on plastic-zone enlargement reduces the target-excluded error substantially (about 19.0% to 11.6% for Wheeler, 24.3% to 9% for Generalized Willenborg)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calibrated parameter depend on the calibration objective?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because different response errors emphasise different behaviour: a global objective fits the accumulated crack-growth trajectory and life, while a local objective fits the retardation intensity and recovery. Across the tested objectives, the Wheeler exponent spans 0.83–2.53 and the Generalized Willenborg shut-off ratio spans 2.00–2.60."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the multi-response calibration error function eM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A censor-aware error function that balances global quantities (crack-length history and life) against local ones (retardation intensity and recovery), including overload events whose recovery was not fully observed. It gives a more balanced global–local outcome than global-only or local-only calibration, and that balance holds on the independent OLR 2.0 validation specimen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does the severity-related transfer improve the error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the target-excluded assessment, the mean aggregate error falls from about 19.0% to 11.6% for Wheeler and from 24.3% to 9% for Generalized Willenborg, with the latter essentially matching the target-specific reference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I read the full paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is open access at https://doi.org/10.1016/j.ijfatigue.2026.110104."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Calibration objective dependence and overload-ratio transferability of retardation model parameters",
+  "author": [
+    {"@type": "Person", "name": "Sheng Zhang"},
+    {"@type": "Person", "name": "Wenyi Yan"}
+  ],
+  "datePublished": "2027",
+  "isPartOf": {"@type": "Periodical", "name": "International Journal of Fatigue"},
+  "identifier": "10.1016/j.ijfatigue.2026.110104",
+  "sameAs": "https://doi.org/10.1016/j.ijfatigue.2026.110104"
+}
+</script>
+</head>
+<body>
+<p><a href="../index.html">Publications</a></p>
+<h1>Can a retardation parameter calibrated at one overload ratio be used at another?</h1>
+<p><strong>Short answer:</strong> Not as a fixed constant. In Zhang and Yan (2027), the Wheeler retardation exponent fitted to Grade E cast steel overload tests spans 0.83–2.53 depending on the calibration objective and overload ratio, and the Generalized Willenborg shut-off ratio spans 2.00–2.60. A censor-aware multi-response calibration gives a more balanced global–local fit than calibrating to a single response, and an overload-severity-related parameter transfer based on plastic-zone enlargement cuts the target-excluded transfer error from about 19.0% to 11.6% for Wheeler and from 24.3% to 9% for Generalized Willenborg.</p>
+<h2>Why a single calibrated parameter is not enough</h2>
+<p>A tensile overload during otherwise constant-amplitude cycling temporarily slows crack growth, producing a finite retardation interval before the crack returns toward its baseline trend. Plastic-zone retardation models such as Wheeler and Willenborg capture this with a small number of parameters, which is why they remain attractive for engineering assessment. The usual practice is to calibrate the parameter against one measured response — for example total life, or the delay cycles after an overload — and then treat the fitted value as a material constant that can be reused at other overload ratios.</p>
+<p>That practice hides two assumptions: first, that the fitted value does not depend on which response was minimised; second, that a value fitted at one overload ratio still applies at another. Both are testable, and both fail in the cases reported here.</p>
+<h2>The two questions</h2>
+<ol>
+<li><strong>Calibration objective dependence.</strong> Does the calibrated parameter change when a different response error is minimised — total life, crack-growth trajectory, or local retardation intensity?</li>
+<li><strong>Overload-ratio transferability.</strong> Can a parameter identified at one overload ratio (OLR) be transferred to another, or does direct reuse produce large errors?</li>
+</ol>
+<h2>What the study did</h2>
+<p>The models were evaluated within an XFEM-calibrated analytical crack-growth framework, using fatigue crack-growth tests on Grade E cast steel compact-tension specimens at a stress ratio of 0.1 (maximum baseline load 25 kN). The dataset has one constant-amplitude test, three calibration overload tests at OLRs of 1.5, 1.8 and 2.0, and an additional OLR 2.0 specimen kept aside as an independent specimen-level validation case. Each overload specimen received three overload events at nominal crack lengths of 13.5, 15.5 and 18.5 mm.</p>
+<p>Because some overload events did not show complete recovery before the next overload or the end of the observation window, their delay cycles and recovery distances are known only as lower bounds. The calibration error function eM is built to handle these censored recovery events, and it balances global quantities (crack-length history and life) against local ones (retardation intensity and recovery).</p>
+<h2>What was found</h2>
+<ul>
+<li><strong>Strong objective dependence:</strong> across the tested OLRs and single-response objectives, the Wheeler retardation exponent spans 0.83–2.53, and the Generalized Willenborg shut-off ratio spans 2.00–2.60. A parameter fitted to one response does not represent the others.</li>
+<li><strong>Global-only or local-only calibration is not enough:</strong> global calibration can reproduce the accumulated crack growth while leaving large local retardation error; local-intensity calibration can match the strongest retardation while degrading the global trajectory. The multi-response eM calibration gives a more balanced outcome, and that balance holds up on the independent OLR 2.0 validation specimen.</li>
+<li><strong>Direct transfer across OLRs is unreliable:</strong> reusing a parameter calibrated at one OLR at another produces substantial OLR-dependent errors, especially when the source and target OLRs differ. Wheeler shows smaller transfer penalties because its exponent varies only weakly with OLR; Generalized Willenborg shows a clearer OLR dependence in the shut-off ratio.</li>
+<li><strong>A severity-related transfer works better:</strong> transferring the parameter through an empirical relation based on overload-induced plastic-zone enlargement cuts the mean aggregate error in the target-excluded assessment from about 19.0% to 11.6% for Wheeler and from 24.3% to 9% for Generalized Willenborg — the latter essentially matching the target-specific reference. Within the tested range, interpolation at OLR 1.8 gives aggregate errors of 6.59% (Wheeler) and 5.04% (Generalized Willenborg); extrapolation to OLR 1.5 and 2.0 gives 15.74% and 12.57% for Wheeler, and 17.23% and 4.78% for Generalized Willenborg.</li>
+</ul>
+<p>These numbers apply to the reported cases only. They are not a claim about all materials, overload ratios, or loading spectra.</p>
+<h2>When to use it, and when not to</h2>
+<p><strong>Use it when</strong> you are calibrating a Wheeler or Willenborg-type retardation model from overload tests: fit to more than one response, report the parameter together with the calibration error function and the tested OLR range, and test transfer to another OLR rather than assuming it.</p>
+<p><strong>Do not treat the parameter as a universal material constant when</strong> it was fitted to a single response or a single OLR. A value that reproduces total life can still misrepresent the local retardation behaviour, and a value fitted at one overload ratio can produce misleading trajectories and life predictions at another.</p>
+<h2>The paper</h2>
+<p>Zhang, S., &amp; Yan, W. (2027). Calibration objective dependence and overload-ratio transferability of retardation model parameters. <em>International Journal of Fatigue</em>, <em>217</em>, 110104. <a href="https://doi.org/10.1016/j.ijfatigue.2026.110104">https://doi.org/10.1016/j.ijfatigue.2026.110104</a></p>
+<p>Open access (CC BY 4.0). Funded by the Australian Research Council (LP200100110).</p>
+<pre>@article{zhang2027retardation,
+  author  = {Zhang, Sheng and Yan, Wenyi},
+  title   = {Calibration objective dependence and overload-ratio transferability of retardation model parameters},
+  journal = {International Journal of Fatigue},
+  volume  = {217},
+  pages   = {110104},
+  year    = {2027},
+  doi     = {10.1016/j.ijfatigue.2026.110104}
+}</pre>
+<h2>Frequently asked questions</h2>
+<h3>Can a retardation parameter calibrated at one overload ratio be used at another?</h3>
+<p>Not as a fixed constant. Direct fixed-parameter transfer produces substantial OLR-dependent errors in the reported cases. An overload-severity-related transfer based on plastic-zone enlargement reduces the target-excluded error substantially (about 19.0% to 11.6% for Wheeler, 24.3% to 9% for Generalized Willenborg).</p>
+<h3>Why does the calibrated parameter depend on the calibration objective?</h3>
+<p>Because different response errors emphasise different behaviour: a global objective fits the accumulated crack-growth trajectory and life, while a local objective fits the retardation intensity and recovery. Across the tested objectives, the Wheeler exponent spans 0.83–2.53 and the Generalized Willenborg shut-off ratio spans 2.00–2.60.</p>
+<h3>What is the multi-response calibration error function eM?</h3>
+<p>A censor-aware error function that balances global quantities (crack-length history and life) against local ones (retardation intensity and recovery), including overload events whose recovery was not fully observed. It gives a more balanced global–local outcome than global-only or local-only calibration, and that balance holds on the independent OLR 2.0 validation specimen.</p>
+<h3>How much does the severity-related transfer improve the error?</h3>
+<p>In the target-excluded assessment, the mean aggregate error falls from about 19.0% to 11.6% for Wheeler and from 24.3% to 9% for Generalized Willenborg, with the latter essentially matching the target-specific reference.</p>
+<h3>Where can I read the full paper?</h3>
+<p>It is open access at <a href="https://doi.org/10.1016/j.ijfatigue.2026.110104">https://doi.org/10.1016/j.ijfatigue.2026.110104</a>.</p>
+<p><small>All performance figures are for the cases reported in the paper; do not generalise beyond them.</small></p>
+</body>
+</html>
